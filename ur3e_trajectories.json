@@ -1,0 +1,329 @@
+{
+ "about": "Open-loop UR3e + Robotiq Hand-E picks for the ENME480 course nodes. Play with replay_course.py.",
+ "joint_order": [
+  "shoulder_pan",
+  "shoulder_lift",
+  "elbow",
+  "wrist_1",
+  "wrist_2",
+  "wrist_3"
+ ],
+ "angles": "rad, course convention: UR angle = course angle + (pi/2, 0, 0, -pi/2, 0, 0)",
+ "cube": "4 cm cube, resting on the table, square to it; x, y in the course Gazebo world frame",
+ "source": "8-qubit circuit policy; circuit run on the IonQ cloud simulator, forte-enterprise-1 noise model, 4000 shots per move; no quantum hardware",
+ "policy_sha256": "99b8858857e1006199b28e0964466f5e7e920d3e574c509709d17d909948ff24",
+ "trajectories": [
+  {
+   "name": "marked_spot_left",
+   "cube_xy_m": [
+    -0.28025,
+    0.403
+   ],
+   "gazebo_cube": "cubeAr3",
+   "commands": [
+    {
+     "step": "open",
+     "type": "gripper",
+     "state": "open"
+    },
+    {
+     "step": "home",
+     "type": "move",
+     "q": [
+      -0.331196,
+      -1.1548,
+      0.7665,
+      0.388296,
+      -1.5708,
+      -0.3312
+     ]
+    },
+    {
+     "step": "move_1",
+     "type": "move",
+     "q": [
+      0.029658,
+      -0.915361,
+      0.783437,
+      0.164969,
+      -1.408519,
+      -0.011912
+     ]
+    },
+    {
+     "step": "move_2",
+     "type": "move",
+     "q": [
+      0.238496,
+      -0.849849,
+      0.93228,
+      -0.062749,
+      -1.391727,
+      0.22536
+     ]
+    },
+    {
+     "step": "move_3",
+     "type": "move",
+     "q": [
+      0.248449,
+      -0.85981,
+      1.196784,
+      -0.35712,
+      -1.404468,
+      0.287335
+     ]
+    },
+    {
+     "step": "close",
+     "type": "gripper",
+     "state": "closed"
+    },
+    {
+     "step": "move_4",
+     "type": "move",
+     "q": [
+      0.268897,
+      -1.011542,
+      1.116411,
+      -0.45922,
+      -1.423932,
+      0.265455
+     ]
+    },
+    {
+     "step": "move_5",
+     "type": "move",
+     "q": [
+      0.278673,
+      -1.094838,
+      0.938341,
+      -0.13894,
+      -1.485647,
+      0.27147
+     ]
+    },
+    {
+     "step": "move_6",
+     "type": "move",
+     "q": [
+      0.26877,
+      -1.13807,
+      0.941466,
+      -0.106791,
+      -1.542583,
+      0.289162
+     ]
+    }
+   ]
+  },
+  {
+   "name": "marked_spot_center",
+   "cube_xy_m": [
+    0.0,
+    0.403
+   ],
+   "gazebo_cube": "cubeAr2",
+   "commands": [
+    {
+     "step": "open",
+     "type": "gripper",
+     "state": "open"
+    },
+    {
+     "step": "home",
+     "type": "move",
+     "q": [
+      -0.331196,
+      -1.1548,
+      0.7665,
+      0.388296,
+      -1.5708,
+      -0.3312
+     ]
+    },
+    {
+     "step": "move_1",
+     "type": "move",
+     "q": [
+      -0.419221,
+      -1.023542,
+      1.0788,
+      0.133014,
+      -1.47771,
+      -0.443731
+     ]
+    },
+    {
+     "step": "move_2",
+     "type": "move",
+     "q": [
+      -0.456273,
+      -1.099013,
+      1.38015,
+      -0.115889,
+      -1.387767,
+      -0.470662
+     ]
+    },
+    {
+     "step": "move_3",
+     "type": "move",
+     "q": [
+      -0.416969,
+      -1.174701,
+      1.627344,
+      -0.415322,
+      -1.432389,
+      -0.388413
+     ]
+    },
+    {
+     "step": "close",
+     "type": "gripper",
+     "state": "closed"
+    },
+    {
+     "step": "move_4",
+     "type": "move",
+     "q": [
+      -0.391684,
+      -1.308985,
+      1.502723,
+      -0.507904,
+      -1.483287,
+      -0.378851
+     ]
+    },
+    {
+     "step": "move_5",
+     "type": "move",
+     "q": [
+      -0.37097,
+      -1.378995,
+      1.336523,
+      -0.244513,
+      -1.527033,
+      -0.347532
+     ]
+    },
+    {
+     "step": "move_6",
+     "type": "move",
+     "q": [
+      -0.365446,
+      -1.429133,
+      1.359355,
+      -0.219829,
+      -1.606523,
+      -0.324133
+     ]
+    }
+   ]
+  },
+  {
+   "name": "marked_spot_right",
+   "cube_xy_m": [
+    0.28025,
+    0.403
+   ],
+   "gazebo_cube": "cubeAr1",
+   "commands": [
+    {
+     "step": "open",
+     "type": "gripper",
+     "state": "open"
+    },
+    {
+     "step": "home",
+     "type": "move",
+     "q": [
+      -0.331196,
+      -1.1548,
+      0.7665,
+      0.388296,
+      -1.5708,
+      -0.3312
+     ]
+    },
+    {
+     "step": "move_1",
+     "type": "move",
+     "q": [
+      -0.545931,
+      -1.053548,
+      0.882381,
+      0.026944,
+      -1.625096,
+      -0.448503
+     ]
+    },
+    {
+     "step": "move_2",
+     "type": "move",
+     "q": [
+      -0.832696,
+      -0.921784,
+      1.075195,
+      -0.333682,
+      -1.595533,
+      -0.771622
+     ]
+    },
+    {
+     "step": "move_3",
+     "type": "move",
+     "q": [
+      -0.882061,
+      -0.923364,
+      1.34825,
+      -0.620191,
+      -1.556162,
+      -0.825508
+     ]
+    },
+    {
+     "step": "close",
+     "type": "gripper",
+     "state": "closed"
+    },
+    {
+     "step": "move_4",
+     "type": "move",
+     "q": [
+      -0.904286,
+      -1.000056,
+      1.227576,
+      -0.603912,
+      -1.556885,
+      -0.844064
+     ]
+    },
+    {
+     "step": "move_5",
+     "type": "move",
+     "q": [
+      -0.897786,
+      -1.079044,
+      1.034306,
+      -0.304868,
+      -1.597726,
+      -0.806858
+     ]
+    },
+    {
+     "step": "move_6",
+     "type": "move",
+     "q": [
+      -0.896148,
+      -1.143503,
+      1.029217,
+      -0.305868,
+      -1.634558,
+      -0.785482
+     ]
+    }
+   ]
+  }
+ ]
+}

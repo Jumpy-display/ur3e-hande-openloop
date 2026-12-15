@@ -1,0 +1,40 @@
+diff --git a/package.xml b/package.xml
+index 4676c3c..5c661b7 100644
+--- a/package.xml
++++ b/package.xml
+@@ -15,5 +15,7 @@
+ 
+   <export>
+     <build_type>ament_cmake</build_type>
++    <!-- lets Gazebo find the meshes, including the finger collision shapes -->
++    <gazebo_ros gazebo_model_path="${prefix}/.."/>
+   </export>
+ </package>
+diff --git a/urdf/robotiq_hande_gripper.xacro b/urdf/robotiq_hande_gripper.xacro
+index 8ce2b5f..c54cf2a 100644
+--- a/urdf/robotiq_hande_gripper.xacro
++++ b/urdf/robotiq_hande_gripper.xacro
+@@ -21,6 +21,7 @@
+             stop_bit
+             slave_id
+             use_fake_hardware
++            with_ros2_control:=true
+             frequency_hz:=10
+             create_socat_tty:=false
+             socat_ip_address:=192.168.100.10
+@@ -29,6 +30,7 @@
+             xyz:='0 0 0'
+             rpy:='0 0 0'"
+   >
++    <xacro:if value="${with_ros2_control}">
+     <!-- ros2_control parameters  -->
+     <xacro:robotiq_hande_ros2_control
+       name="${name}"
+@@ -47,6 +49,7 @@
+       socat_port="${socat_port}"
+       use_fake_hardware="${use_fake_hardware}"
+     />
++    </xacro:if>
+ 
+     <!-- Robotiq Hand-E specs -->
+     <!--  + Height added by the IO coupler: 11.0mm -->

@@ -1,0 +1,207 @@
+diff --git a/src/enme480_description/package.xml b/src/enme480_description/package.xml
+index 7a8d1a3..32a8259 100644
+--- a/src/enme480_description/package.xml
++++ b/src/enme480_description/package.xml
+@@ -15,6 +15,7 @@
+   <exec_depend>rviz2</exec_depend>
+   <exec_depend>xacro</exec_depend>
+   <exec_depend>ur_description</exec_depend>
++  <exec_depend>robotiq_hande_description</exec_depend>
+   <exec_depend>ur_robot_driver</exec_depend>
+ 
+   <export>
+diff --git a/src/enme480_description/urdf/enme480_ur3e_macro.xacro b/src/enme480_description/urdf/enme480_ur3e_macro.xacro
+index f77f3be..c4a29c3 100644
+--- a/src/enme480_description/urdf/enme480_ur3e_macro.xacro
++++ b/src/enme480_description/urdf/enme480_ur3e_macro.xacro
+@@ -1,6 +1,7 @@
+ <?xml version="1.0"?>
+ <robot xmlns:xacro="http://ros.org/wiki/xacro">
+   <xacro:include filename="$(find ur_description)/urdf/ur_macro.xacro"/>
++  <xacro:include filename="$(find robotiq_hande_description)/urdf/robotiq_hande_gripper.xacro"/>
+ 
+   <xacro:macro name="enme480_ur3e" params="
+     parent
+@@ -110,142 +111,26 @@
+     </gazebo>
+ 
+ <!-- !!!end effector definition!!! -->
+-    <link name="${tf_prefix}ee_mount_link">
+-      <visual>
+-        <geometry>
+-          <mesh filename="file://$(find enme480_description)/meshes/ee_mount/ee_mount.stl"/>
+-        </geometry>
+-        <material name="VeryDarkGray">
+-          <color rgba="0.3 0.3 0.3 1.0"/>
+-        </material>        
+-        <origin rpy="0.0 ${pi} 0.0" xyz="0.0 0.0 0.008"/>        
+-      </visual>
+-      <collision>
+-        <geometry>
+-          <box size="0.02 0.04675 0.0435"/>
+-        </geometry>
+-        <origin rpy="0.0 0.0 0.0" xyz="0.0 ${-(0.0315+0.04675)/2} ${0.0435/2}"/>
+-      </collision>
+-      <inertial>
+-        <origin rpy="0 0 0" xyz="0.0 0.0 0.0"/>
+-        <mass value="0.0001"/>
+-        <inertia ixx="1e-08" ixy="0" ixz="0" iyy="1e-08" iyz="0" izz="1e-08"/>
+-      </inertial>
+-    </link>
+-    <joint name="${tf_prefix}ee_fixed_joint" type="fixed">
+-      <parent link="${tf_prefix}flange" />
+-      <child link = "${tf_prefix}ee_mount_link" />
+-      <origin rpy="0.0 ${pi/2.0} 0.0" xyz="0 0.0 0.0"/>
+-    </joint>
+-
+-    <gazebo reference="${tf_prefix}ee_fixed_joint">
+-      <preserveFixedJoint>true</preserveFixedJoint>
+-    </gazebo>
+-    <gazebo reference="${tf_prefix}ee_mount_link">
+-      <material>Gazebo/Grey</material>
+-    </gazebo>
+-
+-    <link name="${tf_prefix}vac_gripper">
+-      <gravity>0</gravity>
+-      <visual>
+-        <geometry>
+-          <mesh filename="file://$(find enme480_description)/meshes/suction_cup/suction_cup.stl"/>
+-        </geometry>
+-        <material name="DarkGray">
+-          <color rgba="0.4 0.4 0.4 1.0"/>
+-        </material>        
+-        <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 -0.0145"/>
+-      </visual>
+-      <collision>
+-        <geometry>
+-          <cylinder radius="${0.0175/2}" length="0.0145"/>
+-        </geometry>
+-        <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 ${-0.0145/2}"/>
+-      </collision>      
+-      <inertial>
+-        <origin rpy="0 0 0" xyz="0.0 0.0 0.0"/>
+-        <mass value="0.0001"/>
+-        <inertia ixx="1e-08" ixy="0" ixz="0" iyy="1e-08" iyz="0" izz="1e-08"/>
+-      </inertial>
+-    </link>
+-    <joint name="${tf_prefix}gripper_joint" type="fixed">
+-      <!-- <axis xyz="0 0 1" /> -->
+-      <parent link="${tf_prefix}ee_mount_link" />
+-      <child link="${tf_prefix}vac_gripper" />
+-      <origin rpy="0.0 0.0 0.0" xyz="0.0 -0.0535 0.058" />
+-      <!-- <limit effort="50" velocity="50" lower="0" upper="0" />
+-      <dynamics damping="0.0" friction="10"/> -->
+-    </joint>
+-
+-    <gazebo reference="${tf_prefix}gripper_joint">
+-      <preserveFixedJoint>true</preserveFixedJoint>
+-    </gazebo>
+-    <gazebo reference="${tf_prefix}vac_gripper">
+-      <material>Gazebo/Black</material>
+-    </gazebo>
+-
+-
+-    <!-- Suction sensor vac_gripper-->
+-    <link name="suction_link">
+-      <gravity>0</gravity>
+-      <visual>
+-        <geometry>
+-          <cylinder radius="0.009" length="0.002"/>
+-        </geometry>
+-        <material name="suction_red">
+-          <color rgba="1.0 0.0 0.0 1.0"/>
+-        </material>        
+-        <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+-      </visual>
+-      <collision>
+-        <geometry>
+-          <cylinder radius="0.009" length="0.002"/>
+-        </geometry>
+-        <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+-      </collision>
+-      <inertial>
+-        <origin rpy="0 0 0" xyz="0.0 0.0 0.0"/>
+-        <mass value="0.0001"/>
+-        <inertia ixx="1e-08" ixy="0" ixz="0" iyy="1e-08" iyz="0" izz="1e-08"/>
+-      </inertial>
+-    </link>
+-    <joint name="suction_joint" type="fixed">
+-      <parent link="vac_gripper" />
+-      <child link="suction_link" />
+-      <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0" />
+-    </joint>
+-
+-    <gazebo reference="suction_joint">
+-      <preserveFixedJoint>true</preserveFixedJoint>
+-    </gazebo>
+-    <gazebo reference="suction_link">
+-      <material>Gazebo/Red</material>
+-      <collision>
+-        <surface>
+-          <friction>
+-            <ode>
+-              <mu>10</mu>
+-              <mu2>10</mu2>
+-            </ode>
+-          </friction>
+-        </surface>
+-      </collision>
+-      <sensor name='contact_sensor_0' type='contact'>
+-        <update_rate>10</update_rate>
+-        <always_on>1</always_on>
+-        <contact>
+-          <collision>suction_link_collision</collision>
+-          <topic>/gripper/contact_sensor_0</topic>
+-        </contact>
+-      </sensor>      
++    <!-- Robotiq Hand-E on tool0 (11 mm coupler) in place of the suction cup. The finger controllers below press with
++         about 20 N per finger on a 40 mm cube (1000 N/m x 20 mm). /hande/cmd: 0.025 = open, 0 = closed, per finger. -->
++    <xacro:robotiq_hande_gripper name="robotiq_hande_gripper" prefix="${tf_prefix}" parent="${tf_prefix}tool0"
++        grip_pos_min="0" grip_pos_max="0.025" tty_port="/tmp/ttyUR" baudrate="115200" parity="N" data_bits="8"
++        stop_bit="1" slave_id="9" use_fake_hardware="true" with_ros2_control="false"/>
++    <gazebo>
++      <plugin filename="ignition-gazebo-joint-position-controller-system" name="ignition::gazebo::systems::JointPositionController">
++        <joint_name>${tf_prefix}robotiq_hande_left_finger_joint</joint_name>
++        <topic>/hande/cmd</topic>
++        <initial_position>0.025</initial_position>
++        <p_gain>1000</p_gain><i_gain>0</i_gain><d_gain>9.13</d_gain><cmd_max>60</cmd_max><cmd_min>-60</cmd_min>
++      </plugin>
+     </gazebo>
+-
+     <gazebo>
+-      <plugin filename="libVacuumGripper.so" name="mrc_gazebo_plugins::VacuumGripperPlugin">
+-        <parent_link>suction_link</parent_link>
+-        <contact_sensor_topic_prefix>/gripper</contact_sensor_topic_prefix>
+-        <command_topic>/gripper/vac_on</command_topic>
+-      </plugin>          
++      <plugin filename="ignition-gazebo-joint-position-controller-system" name="ignition::gazebo::systems::JointPositionController">
++        <joint_name>${tf_prefix}robotiq_hande_right_finger_joint</joint_name>
++        <topic>/hande/cmd</topic>
++        <initial_position>0.025</initial_position>
++        <p_gain>1000</p_gain><i_gain>0</i_gain><d_gain>9.13</d_gain><cmd_max>60</cmd_max><cmd_min>-60</cmd_min>
++      </plugin>
+     </gazebo>
+ 
+     <!--This will create the specific robot-->
+diff --git a/src/enme480_gazebo/launch/enme480_ur3e_cubes.launch.py b/src/enme480_gazebo/launch/enme480_ur3e_cubes.launch.py
+index 171905f..5587282 100644
+--- a/src/enme480_gazebo/launch/enme480_ur3e_cubes.launch.py
++++ b/src/enme480_gazebo/launch/enme480_ur3e_cubes.launch.py
+@@ -109,7 +109,8 @@ def launch_setup(context, *args, **kwargs):
+             initial_joint_controllers,
+         ]
+     )
+-    robot_description = {"robot_description": robot_description_content}
++    from launch_ros.parameter_descriptions import ParameterValue
++    robot_description = {"robot_description": ParameterValue(robot_description_content, value_type=str)}
+ 
+     robot_state_publisher_node = Node(
+         package="robot_state_publisher",
+@@ -201,6 +202,7 @@ def launch_setup(context, *args, **kwargs):
+             "/gripper/contacts/suction_cup@std_msgs/msg/Bool[ignition.msgs.Boolean",
+             "/gripper/contact_sensor_0@ros_gz_interfaces/msg/Contacts[ignition.msgs.Contacts",
+             "/gripper/vac_on@std_msgs/msg/Bool]ignition.msgs.Boolean",
++            "/hande/cmd@std_msgs/msg/Float64]ignition.msgs.Double",
+         ],
+         output="screen",
+     )
