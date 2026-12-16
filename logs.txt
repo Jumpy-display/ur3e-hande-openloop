@@ -1,0 +1,220 @@
+
+=== Wed Dec 16 13:42:32 2026  gripper OBJ=2 POS=62 ===
+WARNING: topic [/force_torque_sensor_broadcaster/wrench] does not appear to be published yet
+
+=== Wed Dec 16 13:44:25 2026  gripper OBJ=2 POS=60 ===
+A message was lost!!!
+	total count change:1
+	total count: 1---
+header:
+  stamp:
+    sec: 1797446666
+    nanosec: 911003339
+  frame_id: tool0_controller
+wrench:
+  force:
+    x: -1.6534213670401603
+    y: 1.923267806666562
+    z: 0.20875924050384365
+  torque:
+    x: 0.1823251843160245
+    y: 0.22400066007576624
+    z: -0.09598228311952611
+---
+
+=== Wed Dec 16 13:47:22 2026  gripper OBJ=2 POS=62 ===
+A message was lost!!!
+	total count change:1
+	total count: 1---
+header:
+  stamp:
+    sec: 1797446843
+    nanosec: 921008036
+  frame_id: tool0_controller
+wrench:
+  force:
+    x: -0.9490134346167927
+    y: 1.2900502575399637
+    z: 0.23338850053070148
+  torque:
+    x: 0.15757212233951234
+    y: 0.18874109702808484
+    z: -0.08807596505411242
+---
+
+=== Wed Dec 16 13:48:29 2026  gripper OBJ=2 POS=60 ===
+header:
+  stamp:
+    sec: 1797446911
+    nanosec: 215000006
+  frame_id: tool0_controller
+wrench:
+  force:
+    x: -1.0470396512375928
+    y: 1.1632737885557218
+    z: 0.6287856462521222
+  torque:
+    x: 0.15885108578196275
+    y: 0.19284921691365833
+    z: -0.08837573387713249
+---
+
+
+
+=== Wed Dec 16 13:53:41 2026  gripper OBJ=2 POS=62 ===
+A message was lost!!!
+	total count change:1
+	total count: 1---
+header:
+  stamp:
+    sec: 1797447222
+    nanosec: 437006265
+  frame_id: tool0_controller
+wrench:
+  force:
+    x: -0.9111582813249095
+    y: 1.5026945040957511
+    z: 0.20170248670170432
+  torque:
+    x: 0.15387671488570714
+    y: 0.20294591986443516
+    z: -0.0896806939320634
+---
+
+=== Wed Dec 16 13:55:20 2026  gripper OBJ=2 POS=60 ===
+A message was lost!!!
+	total count change:1
+	total count: 1---
+header:
+  stamp:
+    sec: 1797447321
+    nanosec: 869008693
+  frame_id: tool0_controller
+wrench:
+  force:
+    x: -0.7657370531555101
+    y: 1.4613580791354905
+    z: 0.1020516984893885
+  torque:
+    x: 0.1513507448566705
+    y: 0.19903246749913864
+    z: -0.08904285934097976
+---
+
+
+=== Wed Dec 16 13:58:59 2026  gripper OBJ=2 POS=60 ===
+A message was lost!!!
+	total count change:1
+	total count: 1---
+header:
+  stamp:
+    sec: 1797447540
+    nanosec: 333001613
+  frame_id: tool0_controller
+wrench:
+  force:
+    x: -0.9663093574055015
+    y: 1.576107708280896
+    z: 0.07602707214183468
+  torque:
+    x: 0.163338310624704
+    y: 0.19507019751622426
+    z: -0.08924115707467442
+---
+
+=== Wed Dec 16 14:00:22 2026  gripper OBJ=2 POS=60 ===
+A message was lost!!!
+	total count change:1
+	total count: 1---
+header:
+  stamp:
+    sec: 1797447624
+    nanosec: 55000292
+  frame_id: tool0_controller
+wrench:
+  force:
+    x: -1.0830678354235466
+    y: 1.5299492818055331
+    z: -0.21980271558350484
+  torque:
+    x: 0.16238345168939597
+    y: 0.19743273928126498
+    z: -0.08910101702850906
+---
+
+=== Wed Dec 16 14:01:51 2026  gripper OBJ=2 POS=62 ===
+A message was lost!!!
+	total count change:1
+	total count: 1---
+header:
+  stamp:
+    sec: 1797447712
+    nanosec: 355000577
+  frame_id: tool0_controller
+wrench:
+  force:
+    x: -1.0333870668466953
+    y: 1.5254803830924286
+    z: -0.15407127824542743
+  torque:
+    x: 0.16130242174350307
+    y: 0.197691009570203
+    z: -0.09150632984841715
+---
+
+=== Wed Dec 16 14:03:26 2026  gripper OBJ=2 POS=60 ===
+A message was lost!!!
+	total count change:1
+	total count: 1---
+header:
+  stamp:
+    sec: 1797447808
+    nanosec: 241000238
+  frame_id: tool0_controller
+wrench:
+  force:
+    x: -0.9642295722203392
+    y: 1.6122121379587715
+    z: 0.0486549466710301
+  torque:
+    x: 0.15813796453005227
+    y: 0.20637473738538892
+    z: -0.08994055037946015
+---
+
+=== Wed Dec 16 14:04:42 2026  gripper OBJ=2 POS=60 ===
+A message was lost!!!
+	total count change:1
+	total count: 1---
+header:
+  stamp:
+    sec: 1797447883
+    nanosec: 477061227
+  frame_id: tool0_controller
+wrench:
+  force:
+    x: -1.1218221468967202
+    y: 1.6902891252554082
+    z: -0.16078436281373487
+  torque:
+    x: 0.16416828656557805
+    y: 0.2033934574773611
+    z: -0.08918828851912125
+---
+
+=== Wed Dec 16 14:06:37 2026  gripper OBJ=2 POS=62 ===
+header:
+  stamp:
+    sec: 1797447999
+    nanosec: 17001857
+  frame_id: tool0_controller
+wrench:
+  force:
+    x: -1.133200244591075
+    y: 1.7564257374845804
+    z: 0.20247780379911795
+  torque:
+    x: 0.16249911210839163
+    y: 0.20336702483013452
+    z: -0.0878360374131247
+---
