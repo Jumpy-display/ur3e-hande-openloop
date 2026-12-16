@@ -88,7 +88,11 @@ def main(args=None):
             time.sleep(2)  # Adjust delay so the arm finishes each move before starting the next
             if i == 4:
                 print("Closing gripper")
-                move(connection, 255)
+                obj = move(connection, 255)
+                print(f"Gripper: OBJ={obj} (2 = closed on an object), finger position POS={get(connection, 'POS')} (255 = fully closed)")
+        with open("force_log.txt", "a") as log:
+            log.write(f"\n=== {time.ctime()}  gripper OBJ={obj} POS={get(connection, 'POS')} ===\n")
+        os.system("ros2 topic echo --once /force_torque_sensor_broadcaster/wrench >> force_log.txt")
         print("Done")
 
 
