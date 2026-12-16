@@ -169,6 +169,7 @@ def main():
             raise Abort(f'more than {a.max_home_change} rad from home: move the arm near home first')
         if not a.yes and input('Cube placed, area clear, e-stop in reach? Type "yes" to start: ').strip() != 'yes':
             raise Abort('not started')
+        robot.seen = time.monotonic()                   # no messages are read while waiting for the answer
         for i, c in enumerate(cmds):
             if a.step:
                 input(f'Enter to send {i}  {describe(c)}')

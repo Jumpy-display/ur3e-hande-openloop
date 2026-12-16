@@ -13,7 +13,10 @@ On the host, from this folder (needs git and internet):
 
     bash setup.sh ~/ENME480_hande
 
-Start the course container from `~/ENME480_hande/docker` in the usual way. Inside it:
+## Start the container
+
+Start the course container from `~/ENME480_hande/docker` in the usual way. The course command deletes the container when
+you leave it, so build the workspace each time you start it:
 
     cd ~/enme480_ws
     colcon build --symlink-install
